@@ -12,10 +12,30 @@ import org.junit.jupiter.api.Test;
 class DomainTest {
     private final VariantPolicy policy = new VariantPolicy();
 
-    @Test
-    void acceptsThreeLessonsTwoDefectsAndApproval() {
-        assertTrue(policy.allows(3, 2, true));
+   @Test
+void variantPolicyMatchesAll224InputCombinations() {
+    int cases = 0;
+
+    for (int units = 0; units < 8; units++) {
+        for (int defects = 0; defects < 14; defects++) {
+            for (boolean approved : new boolean[]{false, true}) {
+                boolean expected =
+                        units >= 3 && defects <= 2 && approved;
+
+                assertEquals(
+                        expected,
+                        policy.allows(units, defects, approved),
+                        "units=" + units
+                                + ", defects=" + defects
+                                + ", approved=" + approved
+                );
+                cases++;
+            }
+        }
     }
+
+    assertEquals(224, cases);
+}
 
     @Test
     void rejectsCourseWithoutEditorApproval() {
